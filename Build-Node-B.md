@@ -50,6 +50,7 @@ You should see:
     Board check: PASS (9 pass, 0 warn, 0 fail, 0 skipped)
     CAN: started (500000 bit/s, TX=GPIO19 RX=GPIO20, normal mode)
     Dash running. ...
+    [DRAW] ... frames in 5 s, avg ... ms, max ... ms
     [DASH] screen=Home engine node=not heard | CAN ...
 
 Alone on the bench, every value shows grey dashes and an amber **ENGINE NODE LOST** banner. That's normal: the values come alive when Node A is on the same CAN bus.
