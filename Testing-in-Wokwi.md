@@ -93,6 +93,8 @@ The diagram has a pretend microSD card below the pretend ADS1115 chip. Node A re
 1.  Start the simulator. Within a second of the banner you should see three lines: `[LOG] card: FAT16, cluster ... bytes, ...` (how the card is laid out), `[LOG] card check: OK (...)` (Node A wrote a small test file, read it back and deleted it), and `[LOG] writing /P914/LOG00001.LOG` (a higher number if the card already has logs from earlier runs).
 2.  Every 5 seconds a line like this appears; `frames` and `bytes` keep climbing and `dropped` stays at 0:
         [LOG] state=logging (ok) file=LOG00001.LOG frames=2104 dropped=0 bytes=95120 free=7000KiB write_err=0 deleted=0
+    A `[MEM]` line comes with it, showing how much memory is left and the lowest it has been. On a long run these numbers should settle and stay level as new log files start. If they keep shrinking, the memory is getting chopped up.
+        [MEM] internal free=...KiB lowest=...KiB largest_block=...KiB smallest_largest_block=...KiB | psram free=...KiB lowest=...KiB
 3.  Type `log` and press Enter for the same information laid out in full.
 4.  In the `[RX] 0x1F0` node health line, `logger=1` means logging (before this change it showed 255, "not fitted").
 5.  Let it run for about 20 seconds, then **stop the simulator** (the square stop button on the simulator tab, or F1 > Wokwi: Stop Simulator). Wokwi copies the card into the project.
